@@ -1,30 +1,30 @@
 # Overview
 
-In a Sensorino network the nodes and the server communicate by exchanging messages that follow a strict schema and have defined meanings.  For a quick HOW-TO feel free to jump right to the Message Examples page.  This page defines the schema in detail, its design goals, possible message encodings, the semantics and finally gives examples of messages and explains where they can be seen in a functional Sensorino network.
+In a [[Sensorino network|Sensorino Architecture]] the nodes and the server communicate by exchanging messages that follow a strict schema and have defined meanings.  For a quick HOW-TO jump right to the [[Example messages]] page.  This page defines the schema in detail, its design goals, possible message encodings, the semantics and finally the syntax.
 
 # Encoding
 
-There are two types of message encoding in use in a Sensorino network, text and binary.  The two forms can encode the exact same set of messages.  It is one of a Base node's tasks (see Architecture) to translate between the two forms.
+There are two types of message encoding in use in a Sensorino network, text and binary.  The two forms can encode the exact same set of messages.  It is one of a [[Base node|Sensorino Architecture]]'s tasks to translate between the two forms.
 
-The text form is relatively human-readable and to some extent human-writable and is a subset of the JSON language (see Wikipedia).  It is used in the following places:
-* In a Sensorino network: between the Sensorino Server and the Base node (see Architecture) where there is generally enough processing power to delegate work to off-the-shelf JSON libraries.
+The text form is relatively human-readable and to some extent human-writable and is a subset of the [JSON language](https://en.wikipedia.org/wiki/JSON).  It is used in the following places:
+* In a Sensorino network: between the Sensorino Server and the Base node where there is generally enough processing power to delegate work to off-the-shelf JSON libraries.
 
-* In this document to describe the message schema and elsewhere in the Sensorino documentation with the exception of the Over-The-Air encoding page.
+* In this document to describe the message schema and elsewhere in the Sensorino documentation with the exception of the [[Over-The-Air message encoding]] page.
 
 * Everywhere that messages can be seen directly by a user, such as in the server's User Interface.
 
-* In the server implementation (sensorino-smarthome) it is also used in HTTP requests between the web-based user interface and the HTTP API server as well as between the server and the base scripts and finally the base script and the Base node.  See the sensorino-smarthome project's wiki for more details.
+* In the server implementation ([Sensorino-smarthome](https://github.com/Sensorino/sensorino-smarthome)) it is also used in HTTP requests between the web-based user interface and the HTTP API server as well as between the server and the base scripts and finally the base script and the Base node.  See the [sensorino-smarthome project's wiki](https://github.com/Sensorino/sensorino-smarthome/wiki) for more details.
 
-The binary encoding is a much shorter way to convey the same messages and is roughly based on the _ASN.1 BER_ standard (see Wikipedia) as defined by ISO, IEC and ITU-T.  It is defined on this separate page.  It is in use in the following situations:
+The binary encoding is a much shorter way to convey the same messages and is roughly based on the [_ASN.1 BER_ standard](https://en.wikipedia.org/wiki/Basic_Encoding_Rules) as defined by ISO, IEC and ITU-T.  It is defined on [[this separate page|Over-The-Air message encoding]].  It is in use in the following situations:
 
 * Between Sensorino nodes, either the Base node and a remote node or between two remote nodes.  Basically in the Over-The-Air communication.
 
-* Everywhere within the Sensorino node's firmware, where memory and processing power are very limited.  It is however ecapsulated by the `Message` Arduino (C++) class which abstracts away the creation of messages and access to its contents.
+* Everywhere within the Sensorino node's firmware, where memory and processing power are very limited.  It is however ecapsulated by the [`Message`](https://github.com/Sensorino/Sensorino/blob/master/Sensorino/Message.h#L65) Arduino (C++) class which abstracts away the creation of messages and access to its contents.
 
 # Design goals
 
 * Simplicity.
-* The possibility of a very compact encoding for use over radio modules such as the nRF24L01 where a message is limited to just 32 bytes, implying relatively strict syntax.  This inevitably will become "historical reasons" as devices with this type of limitations lose their price and energy-efficiency advantage over more powerful devices.
+* The possibility of a very compact encoding for use over radio modules such as the [[nRF24L01]] where a message is limited to just 32 bytes, implying relatively strict syntax.  This inevitably will become "historical reasons" as devices with this type of limitations lose their price and energy-efficiency advantage over more powerful devices.
 * Flexibility in the types of sensors and actuators that may be supported.
 * Complete discoverability of a node's capabilities and services.
 * In the basic scenarios, messages not requiring a response beyond some basic Acknowledge mechanism (which may, too, be unnecessary if physical medium is relatively reliable unlike radio).   In practice this means no response messages except in error or discovery scenarios.
@@ -46,9 +46,9 @@ Four types of messages are currently defined: SET, REQUEST, PUBLISH and ERROR.  
 
 ## Message contents
 
-A Message is a sequence of Message elements, each containing a piece of information simple enough to be described by a number, a boolean or an enum value.  There are currently no elements defined that have a _String_ or _List_ value.
+A Message is a sequence of Message elements, each containing a piece of information simple enough to be described by a number, a boolean or an enum value (there are exceptions).  There are currently no elements defined that have a _String_ or _List_ value.
 
-Every message is addressed at a specific node by its address and at a specific Service within that node by its _Service ID_ (see Architecture) or, if it is generated by a remote node and addressed at the Base node it will always originate from a specific service within the originating node.  In summary, every message contains a _Service ID_, which is a numeric value.
+Every message is addressed at a specific node by its address and at a specific Service within that node by its _Service ID_ (see [[Sensorino Architecture]]) or, if it is generated by a remote node and addressed at the Base node it will always originate from a specific service within the originating node.  In summary, every message contains a _Service ID_, which is a numeric value.
 
 Together with the message type (SET, PUBLISH, REQUEST, ERROR), the originating node's address and the destination node's address that is four elements that are always present in a Message.
 
@@ -79,39 +79,39 @@ Two special services are currently defined:
 
 * The _Service-Manager Service_, which is obligatory for a node to implement, is used during discovery to inquire the _Service ID_s of other Services (except "Special" services).  Its _Service ID_ is 0.  It replies to any REQUEST message with a PUBLISH containing one _Service ID_ element for each Service.
 
-* The _Rule Engine Service_ controls the node's local rule engine.  It is implemented in the Sensorino firmware but is assumed optional.  Its _Service ID_ is 1.  The complete description of the Rule Engine and its SET, REQUEST and PUBLISH messages will be documented in a dedicated wiki page.
+* The _Rule Engine Service_ controls the node's local [[rule engine]].  It is implemented in the Sensorino firmware but is assumed optional.  Its _Service ID_ is 1.  The complete description of the Rule Engine and its SET, REQUEST and PUBLISH messages will be documented in a [[dedicated wiki page|Rule Engine]].
 
 # Syntax
 
-The text encoding syntax is defined here.  See this wiki page for the definition of the binary encoding.
+The text encoding syntax is defined here.  See [[this wiki page|Over-The-Air message encoding]] for the definition of the binary encoding.
 
-The text encoding uses the JavaScript Object Notation (JSON).  Syntactically valid Sensorino messages are also valid JSON but not all JSON objects are valid Sensorino messages.  A single Sensorino message is encoded by a single JSON object but may be encoded in many ways because like many other languages JSON ignores white-space outside of literals and because the key-value pairs within an object are unordered -- may be written in any order.
+The text encoding uses the [JavaScript Object Notation](https://en.wikipedia.org/wiki/JSON) (JSON).  Syntactically valid Sensorino messages are also valid JSON but not all JSON objects are valid Sensorino messages.  A single Sensorino message is encoded by a single JSON object but may be encoded in many ways because like many other languages JSON ignores white-space outside of literals and because the key-value pairs within an object are unordered -- may be written in any order.
 
 A JSON object representing a message is a set of key-value pairs.  The keys must be unique and are strings.  The following keys may appear in the JSON object for a message:
 * _from_: The value is the address of the originating node for this message.  The value must be an integer.
 * _to_: The value is the address of the destination node for this message.  Must be an integer.
 * _type_: The value contains the type of the message.  Must be one of _"err"_, _"set"_, _"publish"_, _"request"_.
-    Implementation note: _The Sensorino Base also uses the value_ "garbage" _if it has received something it couldn't decode from a remote node._
+    Implementation note: _The Sensorino Base additionally uses the value_ "garbage" _if it has received something it couldn't decode from a remote node._
 * \<Data Type\>: The key may be any Data Type name defined in the Data Types section below, written without spaces.  The case is ignored although the canonical form is CamelCase with the initial letter in lower-case.  The value may be either:
     * A literal matching the Data Type.  It encodes one Message Element and may only be used if the message has exactly one element of given type.  This form is allowed for convenience and human-readability.
     * A JSON list literal with each element's type matching the Data Type.
 
 The keys in a text-encoded Sensorino message must be case-insensitive-unique.
 
-Some Data Types require values following a specific syntax.  For example some of them are enum types where a specific set of string values is defined.  The type _Expression_ is encoded as a string which must follow the Sensorino Rule Engine expression syntax defined in the Rule Engine page.  The type _Message_ is encoded as a nested JSON object following the same syntax as the outer except for the _"from"_, _"to"_ and _"type"_ fields which are not present.
+Some Data Types require values following a specific syntax.  For example some of them are enum types where a specific set of string values is defined.  The type _Expression_ is encoded as a string which must follow the Sensorino [[Rule Engine expression syntax|Rule Engine]].  The type _Message_ is encoded as a nested JSON object following the same syntax as the outer except for the _"from"_, _"to"_ and _"type"_ fields which are not present.
 
 Implementation note: _while the originating and destination addresses, message type and at least one_ Service ID _are obligatory elements in a valid message, the Base skips the_ "to" _field in the text encoding of received messages where the destination address is the Base's own address.  Similarly the_ "from" _field may be skipped in the text-encoded messages written to the Base, the Base's own address will be assumed._
 
 # Data Types
 
-The majority of message element data types are physical dinmensions, those of SI Base Units and SI Derived Units.  The type set is quite easy to extend.  Adding a new type requires a new one-line entry in the `Sensorino/Message.h` file in this repository and similar entries in other Sensorino software, specifically another one-line entry in the `sensorino.py` file in the sensorino-smarthome Sensorino server.
+The majority of message element data types are physical dinmensions, those of SI [Base Units](http://en.wikipedia.org/wiki/SI_base_unit) and SI [Derived Units](http://en.wikipedia.org/wiki/SI_derived_unit).  The type set is quite easy to extend.  Adding a new type requires a new one-line entry in the [`Sensorino/Message.h`](https://github.com/Sensorino/Sensorino/blob/master/Sensorino/Message.h#L12) file in this repository and similar entries in other Sensorino software, specifically another one-line entry in the [`sensorino.py`](https://github.com/Sensorino/sensorino-smarthome/blob/master/sensorino.py#L65) file in the [sensorino-smarthome](https://github.com/Sensorino/sensorino-smarthome) Sensorino server.
 
 | Type name | Encoding | Semantics |
 |---|---|---|
-| _Datatype_ | string | Represents any data type from this table.  Values must be strings, names from the first column of this table written without spaces, case-insensitive (canonical form is CamelCase) |
+| _DataType_ | string | Represents any data type from this table.  Values must be strings, names from the first column of this table written without spaces, case-insensitive (canonical form is CamelCase) |
 | _Service ID_ | integer | Identifier of a Sensorino service in addressed node |
-| _Message_ | message | A nested Sensorino message as defined in this page.  In text it is encoded as a JSON message, in binary it is a nested sequence of BER TLVs (composed class). |
-| _Expression_ | expression | A Rule Engine predicate.  In text it is encoded as a string, see the Rule Engine page for specific syntax.  In binary a simple prefix-notation is used. |
+| _Message_ | message | A nested Sensorino message as defined in this page.  In text it is encoded as a JSON message, in [[binary|Over-The-Air message encoding]] it is a nested sequence of [BER](https://en.wikipedia.org/wiki/Basic_Encoding_Rules) TLVs (composed class). |
+| _Expression_ | expression | A [[Rule Engine]] predicate.  In text it is encoded as a string, see the [[Rule Engine page|Rule Engine]] for specific syntax.  In [[binary|Over-The-Air message encoding]] a simple prefix-notation is used. |
 | _Acceleration_ | float | Acceleration [m/s²] |
 | _Amount_ | float | Amount of substance [mol] |
 | _Angle_ | float | Angle [rad] |
@@ -146,7 +146,4 @@ The majority of message element data types are physical dinmensions, those of SI
 
 # Examples
 
-See the Message Examples page.
-
-TODO: Normal operation examples on that page
-TODO: Discovery examples on that page
+See the [[Example messages]] page.
