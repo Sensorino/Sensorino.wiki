@@ -1,6 +1,6 @@
 # Overview
 
-In a Sensorino network the nodes and the server communicate by exchanging messages that follow a strict schema and have defined meanings.  This page defines the schema, its design goals, possible message encodings, the semantics, and finally gives examples of messages and explains where they can be seen in a functional Sensorino network.
+In a Sensorino network the nodes and the server communicate by exchanging messages that follow a strict schema and have defined meanings.  For a quick HOW-TO feel free to jump right to the Message Examples page.  This page defines the schema in detail, its design goals, possible message encodings, the semantics and finally gives examples of messages and explains where they can be seen in a functional Sensorino network.
 
 # Encoding
 
@@ -83,17 +83,70 @@ Two special services are currently defined:
 
 # Syntax
 
-The JSON encoding's syntax is defined here.  See this wiki page for the definition of the binary encoding.
+The text encoding syntax is defined here.  See this wiki page for the definition of the binary encoding.
 
-TODO: JSON object, its fields
+The text encoding uses the JavaScript Object Notation (JSON).  Syntactically valid Sensorino messages are also valid JSON but not all JSON objects are valid Sensorino messages.  A single Sensorino message is encoded by a single JSON object but may be encoded in many ways because like many other languages JSON ignores white-space outside of literals and because the key-value pairs within an object are unordered -- may be written in any order.
+
+A JSON object representing a message is a set of key-value pairs.  The keys must be unique and are strings.  The following keys may appear in the JSON object for a message:
+* _from_: The value is the address of the originating node for this message.  The value must be an integer.
+* _to_: The value is the address of the destination node for this message.  Must be an integer.
+* _type_: The value contains the type of the message.  Must be one of _"err"_, _"set"_, _"publish"_, _"request"_.
+    Implementation note: _The Sensorino Base also uses the value_ "garbage" _if it has received something it couldn't decode from a remote node._
+* \<Data Type\>: The key may be any Data Type name defined in the Data Types section below, written without spaces.  The case is ignored although the canonical form is CamelCase with the initial letter in lower-case.  The value may be either:
+    * A literal matching the Data Type.  It encodes one Message Element and may only be used if the message has exactly one element of given type.  This form is allowed for convenience and human-readability.
+    * A JSON list literal with each element's type matching the Data Type.
+
+The keys in a text-encoded Sensorino message must be case-insensitive-unique.
+
+Some Data Types require values following a specific syntax.  For example some of them are enum types where a specific set of string values is defined.  The type _Expression_ is encoded as a string which must follow the Sensorino Rule Engine expression syntax defined in the Rule Engine page.  The type _Message_ is encoded as a nested JSON object following the same syntax as the outer except for the _"from"_, _"to"_ and _"type"_ fields which are not present.
+
+Implementation note: _while the originating and destination addresses, message type and at least one_ Service ID _are obligatory elements in a valid message, the Base skips the_ "to" _field in the text encoding of received messages where the destination address is the Base's own address.  Similarly the_ "from" _field may be skipped in the text-encoded messages written to the Base, the Base's own address will be assumed._
 
 # Data Types
 
-TODO: table
+The majority of message element data types are physical dinmensions, those of SI Base Units and SI Derived Units.  The type set is quite easy to extend.  Adding a new type requires a new one-line entry in the `Sensorino/Message.h` file in this repository and similar entries in other Sensorino software, specifically another one-line entry in the `sensorino.py` file in the sensorino-smarthome Sensorino server.
+
+| Type name | Encoding | Semantics |
+|---|---|---|
+| _Datatype_ | string | Represents any data type from this table.  Values must be strings, names from the first column of this table written without spaces, case-insensitive (canonical form is CamelCase) |
+| _Service ID_ | integer | Identifier of a Sensorino service in addressed node |
+| _Message_ | message | A nested Sensorino message as defined in this page.  In text it is encoded as a JSON message, in binary it is a nested sequence of BER TLVs (composed class). |
+| _Expression_ | expression | A Rule Engine predicate.  In text it is encoded as a string, see the Rule Engine page for specific syntax.  In binary a simple prefix-notation is used. |
+| _Acceleration_ | float | Acceleration [m/s²] |
+| _Amount_ | float | Amount of substance [mol] |
+| _Angle_ | float | Angle [rad] |
+| _Angular Velocity_ | float | Angular Velocity [rad/s] |
+| _Area_ | float | Surface area [m²] |
+| _Becquerel_ | float | Radioactivity [bq] |
+| _Electrical capacitance_ | float | Capacitance [F] |
+| _Electrical resistance_ | float | Resistance [Ω] |
+| _Electric current_ | float | Current [A] |
+| _Energy_ | float | Energy [J] |
+| _Force_ | float | Force [N] |
+| _Frequency_ | float | Frequency [Hz] |
+| _Illuminance_ | float | Illuminance [lx] |
+| _Inductance_ | float | Inducatence [H] |
+| _Length_ | float | Length, distance, ... [m] |
+| _Luminous flux_ | float | Luminous flux [lm] |
+| _Luminous intensity_ | float | Luminous intensity [cd] |
+| _Magnetic field strength_ | float | Magnetic field strength [T] |
+| _Mass_ | float | Mass, thrust, ... [kg] |
+| _Power_ | float | Power [W] |
+| _Pressure_ | float | Pressure [Pa] |
+| _Relative humidity_ | float | Relative humidity [%] |
+| _Speed_ | float | Speed, velocity [m/s] |
+| _Temperature_ | float | Temperature, temperature difference... [°C] |
+| _Time_ | float | Time period, time & date (timestamp), ... [s] |
+| _Voltage_ | float | Voltage [V] |
+| _Volume_ | float | Volume [m³] |
+| _Count_ | integer | Element count, byte offset, rule engine position |
+| _Presence_ | boolean | true if presence of something is detected/desired |
+| _Switch_ | boolean | true if circuit is / is to be closed, false if open |
+| _Color component_ | float | Channel component of a media-dependent RGB, RGBA, HSL, CMYK or other colour notation |
 
 # Examples
 
-See the Message examples page.
+See the Message Examples page.
 
 TODO: Normal operation examples on that page
 TODO: Discovery examples on that page
