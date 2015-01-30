@@ -94,7 +94,7 @@ Or with something like `{ "from": 10, "type": "err", "serviceId": 1, "dataType":
 
 ## Bluetooth Low-energy examples
 
-While the Sensorino protocol knows nothing about Bluetooth, the [Sensorino server](https://github.com/Sensorino/sensorino-smarthome) can talk to a limited number of Bluetooth Low-Energy devices.  The server uses a slightly extended version of the Sensorino protocol in which a node address doesn't need to be a number.  If a message is addressed at a Bluetooth address, it'll be sent to that device.  It's being extended with support for more radio technologies beyond Sensorino and BT Low-Energy.
+While the Sensorino protocol knows nothing about Bluetooth, the [Sensorino-smarthome server](https://github.com/Sensorino/sensorino-smarthome) can talk to a limited number of Bluetooth Low-Energy devices.  The server uses a slightly extended version of the Sensorino protocol in which a node address doesn't need to be a number.  If a message is addressed at a Bluetooth address, it'll be sent to that device.  It's being extended with support for more radio technologies beyond Sensorino and BT Low-Energy.
 
 Note that these devices, unlike Sensorino nodes, don't have a service 1 -- the Rule Engine service.
 
@@ -114,9 +114,14 @@ The service ID and channel types will have been discovered the usual way.
 
 A [Texas Instruments SensorTag](http://www.ti.com/sensortag) will keep sending us a bunch of messages like the following periodically while it is connected:
 
-`{ "from": "BC:6A:29:AB:5B:FF", "type": "publish", "serviceId": 45, "temperature": [ 18.928920211226, 23.15625 ] }
-{ "from": "BC:6A:29:AB:5B:FF", "type": "publish", "serviceId": 89, "pressure": 95206.1045, "temperature": 22.887 }
-{ "from": "BC:6A:29:AB:5B:FF", "type": "publish", "serviceId": 67, "relativeHumidity": 46.597, "temperature": 23.092384 }
-`
+    { "from": "BC:6A:29:AB:5B:FF", "type": "publish", "serviceId": 45, "temperature": [ 18.928920211226, 23.15625 ] }
+    { "from": "BC:6A:29:AB:5B:FF", "type": "publish", "serviceId": 89, "pressure": 95206.1045, "temperature": 22.887 }
+    { "from": "BC:6A:29:AB:5B:FF", "type": "publish", "serviceId": 67, "relativeHumidity": 46.597, "temperature": 23.092384 }
 
 The different temperatures are internal temperatures of different chips except the one in the first message which is from the directional non-contact IR thermometer.
+
+## Sending and receiving messages
+
+In the [Sensorino-smarthome server](https://github.com/Sensorino/sensorino-smarthome) you can spy on the messages sent and received by the server in the Console panel in your web browser.  You can also type messages into the field at the bottom of the page to send them out.
+
+You can also just connect a Sensorino Base node to a computer and open the serial port in any terminal emulator and do the same thing.  For example if the Base is on a serial-to-USB adapter on Linux run `picocom -b 115200 /dev/ttyUSB0` or `screen /dev/ttyUSB0 115200`.
