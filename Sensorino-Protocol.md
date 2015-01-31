@@ -24,7 +24,7 @@ The binary encoding is a much shorter way to convey the same messages and is rou
 # Design goals
 
 * Simplicity.
-* The possibility of a very compact encoding for use over radio modules such as the [[nRF24L01]] where a message is limited to just 32 bytes, implying relatively strict syntax.  This inevitably will become "historical reasons" as devices with this type of limitations lose their price and energy-efficiency advantage over more powerful devices.
+* The possibility of a very compact encoding for use over radio modules such as the [[nRF24L01]]+ where a message is limited to just 32 bytes, implying relatively strict syntax.  This inevitably will become "historical reasons" as devices with this type of limitations lose their price and energy-efficiency advantage over more powerful devices.
 * Flexibility in the types of sensors and actuators that may be supported.
 * Complete discoverability of a node's capabilities and services.
 * In the basic scenarios, messages not requiring a response beyond some basic Acknowledge mechanism (which may, too, be unnecessary if physical medium is relatively reliable unlike radio).   In practice this means no response messages except in error or discovery scenarios.
@@ -77,7 +77,7 @@ They can be used in the following ways:
 
 Two special services are currently defined:
 
-* The _Service-Manager Service_, which is obligatory for a node to implement, is used during discovery to inquire the _Service ID_s of other Services (except "Special" services).  Its _Service ID_ is 0.  It replies to any REQUEST message with a PUBLISH containing one _Service ID_ element for each Service.
+* The _Service-Manager Service_, which is obligatory for a node to implement, is used during discovery to inquire the _Service ID_'s of other Services (except "Special" services).  Its _Service ID_ is 0.  It replies to any REQUEST message with a PUBLISH containing one _Service ID_ element for each Service.
 
 * The _Rule Engine Service_ controls the node's local [[rule engine]].  It is implemented in the Sensorino firmware but is assumed optional.  Its _Service ID_ is 1.  The complete description of the Rule Engine and its SET, REQUEST and PUBLISH messages will be documented in a [[dedicated wiki page|Rule Engine]].
 
@@ -115,14 +115,14 @@ The majority of message element data types are physical dinmensions, those of SI
 | _Acceleration_ | float | Acceleration [m/s²] |
 | _Amount_ | float | Amount of substance [mol] |
 | _Angle_ | float | Angle [rad] |
-| _Angular Velocity_ | float | Angular Velocity [rad/s] |
+| _Angular velocity_ | float | Angular velocity [rad/s] |
 | _Area_ | float | Surface area [m²] |
 | _Becquerel_ | float | Radioactivity [bq] |
 | _Electrical capacitance_ | float | Capacitance [F] |
 | _Electrical resistance_ | float | Resistance [Ω] |
 | _Electric current_ | float | Current [A] |
 | _Energy_ | float | Energy [J] |
-| _Force_ | float | Force [N] |
+| _Force_ | float | Force, thrust, ... [N] |
 | _Frequency_ | float | Frequency [Hz] |
 | _Illuminance_ | float | Illuminance [lx] |
 | _Inductance_ | float | Inducatence [H] |
@@ -130,18 +130,18 @@ The majority of message element data types are physical dinmensions, those of SI
 | _Luminous flux_ | float | Luminous flux [lm] |
 | _Luminous intensity_ | float | Luminous intensity [cd] |
 | _Magnetic field strength_ | float | Magnetic field strength [T] |
-| _Mass_ | float | Mass, thrust, ... [kg] |
+| _Mass_ | float | Mass [kg] |
 | _Power_ | float | Power [W] |
 | _Pressure_ | float | Pressure [Pa] |
 | _Relative humidity_ | float | Relative humidity [%] |
 | _Speed_ | float | Speed, velocity [m/s] |
-| _Temperature_ | float | Temperature, temperature difference... [°C] |
+| _Temperature_ | float | Temperature, temperature difference, ... [°C] |
 | _Time_ | float | Time period, time & date (timestamp), ... [s] |
 | _Voltage_ | float | Voltage [V] |
 | _Volume_ | float | Volume [m³] |
 | _Count_ | integer | Element count, byte offset, rule engine position |
 | _Presence_ | boolean | true if presence of something is detected/desired |
-| _Switch_ | boolean | true if circuit is / is to be closed, false if open |
+| _Switch_ | boolean | true if circuit is / is to be closed (On), false if open (Off) |
 | _Color component_ | float | Channel component of a media-dependent RGB, RGBA, HSL, CMYK or other colour notation |
 
 # Examples
