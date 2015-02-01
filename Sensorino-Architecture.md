@@ -1,4 +1,4 @@
-### Network overview
+## Network overview
 
 The Sensorino network is mostly a star-topology network, it has one server at the center and most communication originates or is addressed at the server.  The peripheral nodes are identified by their addresses and are homogeneous from the server's point of view.  Actual network routing may be organised in different ways as supported by the RadioHead library, if needed.
 
@@ -6,7 +6,7 @@ Supported peripheral nodes are Arduino-compatible boards running the Sensorino f
 
 The supported radio technology is that of the cheap [[nRF24L01]]+ modules.  Each remote node has one such module connected directly to its SPI and GPIO signals.  The server typically uses its serial port to talk to an Arduino-compatible board with an nRF24L01+ module, similar to the peripheral nodes except for the lack of sensors or actuators.  That board is called the _Base node_.  There may be another computer between the server and the Base node, which if present is called a _gateway_.  All such a node does is forward the communication between its serial port and the server over the Internet or a local TCP/IP network.
 
-![Sensorino hardware diagram](https://raw.githubusercontent.com/Sensorino/Sensorino/master/doc/diagram-hardware.1.png)
+![Sensorino hardware diagram](https://rawgit.com/Sensorino/Sensorino/master/doc/diagram-hardware.0.svg)
 
 _Sensorino hardware diagram_
 
@@ -28,10 +28,15 @@ In many scenarios the full tree of addressable entities is known and a channel's
 
 ### Communication
 
-![Sensorino software diagram](https://raw.githubusercontent.com/Sensorino/Sensorino/master/doc/diagram-software.1.png)
-
-_Sensorino software overview_
-
 The server software is connected to one or more Base nodes or gateways and through them listens to messsages emitted by remote nodes and can send messages to them.  The [[Sensorino protocol]] is used in this communication.  Between the server and the Base(s) messages are exchanged in the [JSON](https://en.wikipedia.org/wiki/JSON)-based text notation that is relatively human-readable.  The Base translates these messages to an equivalent [[binary notation|Over-the-Air message encoding]] which is then encapsulated by the nRF24L01+ chip and the optional RadioHead library, and sent over-the-air.  The nodes work with the binary notation internally.  Messages received by the Base over radio are translated back to the text form.
 
 Incoming messages contain the sender's node address.  Either on an incoming message from a new node or on user's request the server will perform discovery on the new node.  Through the [[Sensorino protocol]] it'll scan the node for Services and the Services for their characteristics, and then expose them through the User Interface in graphical form.
+
+## Sensorino Software overview
+
+On the software side the following general diagram illustrates how different entities work with each other to create a sensor-network.
+
+![Sensorino software diagram](https://rawgit.com/Sensorino/Sensorino/master/doc/diagram-software.0.svg)
+
+_Sensorino software overview_
+
