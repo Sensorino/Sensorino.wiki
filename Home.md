@@ -17,6 +17,8 @@ Documentation work-in-progress.
 
 TODO: [[Node setup (hardware)]] instructions.
 
+TODO: _Optional_: [[Flashing Sensorino optiboot]] instructions for enabling remote sketch upload support.
+
 TODO: [[Node services setup]] in the Arduino IDE.
 
 TODO: [[Base setup]] instructions.
