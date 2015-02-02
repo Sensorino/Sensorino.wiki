@@ -104,7 +104,7 @@ Or with something like `{ "from": 10, "type": "err", "serviceId": 1, "dataType":
 ### Wipe the rule storage
 
 ```json
-{ "from": 10, "type": "set", "serviceId": 1`, "count": 0 }
+{ "from": 10, "type": "set", "serviceId": 1, "count": 0 }
 ```
 
 (Note that in the current implementation, due to how tight an Arduino's memories are, this drops the rule 0 and all other rules saved after it.  Also there's no way to modify a rule other then wiping the rule storage clean and recreating.)
