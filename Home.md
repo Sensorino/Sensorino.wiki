@@ -1,12 +1,15 @@
-Sensorino is a toolkit for building small-scale wireless sensor networks, home automation setups, IoT solutions, etc.  It stands out for a few things:
+Sensorino is an opensource toolkit for building small-scale wireless sensor networks, home automation setups, IoT solutions, etc.  It stands out for a few things:
 
 * On budget.  If you want to use DIY Arduino-based nodes you can go below $5 per node -- this includes a tiny Arduino clone, a radio module for it and the power supply (battery or 110/220V AC to 5V DC adatper).  This is our default supported platform but you can also build your setup with Linux-capable devkits, routers or off-the-shelf "smart" appliances.
-* Easy software setup.  Once you're done with the wiring, run a command or two and you have a good-looking web GUI to monitor and control your home.
+* Easy software setup.  Once you're done with the wiring, run a command or two and you have a good-looking web GUI to monitor and control your home.  No need for cloud, writing new user interfaces, plugins, etc.
 * Lightweight and small -- run the server on a tiny, power-efficient router.  A remote node can also be quite small.
-
-This wiki is mainly dedicated to working with the Arduino-based nodes.  The server is where other Radio Access Technologies get integrated into a seamless single sensor network experience.  Our curent server implementation is called Sensorino-Smarthome and it is being [documented in its respective github wiki](https://github.com/Sensorino/sensorino-smarthome/wiki) which is tightly interlinked with this wiki.
+* Local and global rule engines -- simple automation can be configured remotely but executed directly on an Arduino-based node if it only concerns sensors and actuators connected to this specific node, making important tasks independent of the sometimes unreliable radio communication.
 
 ![Sensorino hardware diagram](https://rawgit.com/Sensorino/Sensorino/master/doc/diagram-hardware.0.svg)
+
+The easiest and smallest examples of a Sensorino network include temperature/humidity/moisture monitoring setups, and connecting home lighting and wall switches to the Internet while keeping their old functionality independent of radio comms.
+
+This wiki is mainly dedicated to working with the Arduino-based nodes.  The server is where other Radio Access Technologies get integrated into a seamless single sensor network experience.  Our curent server implementation is called Sensorino-Smarthome and it is being [documented in its respective github wiki](https://github.com/Sensorino/sensorino-smarthome/wiki) which is tightly interlinked with this wiki.
 
 ## HOWTO
 
