@@ -15,7 +15,9 @@ This wiki is mainly dedicated to working with the Arduino-based nodes.  The serv
 
 Documentation work-in-progress.
 
-TODO: [[Node setup]] instructions.
+TODO: [[Node setup (hardware)]] instructions.
+
+TODO: [[Node services setup]] in the Arduino IDE.
 
 TODO: [[Base setup]] instructions.
 
@@ -32,6 +34,8 @@ Server setup:
 [[Network and software architecture|Sensorino Architecture]].
 
 [[Sensorino Protocol]] and [[Example Messages]].
+
+Arduino [[Service API]].
 
 ## Contact
 
