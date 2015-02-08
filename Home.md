@@ -25,7 +25,7 @@ TODO: [[Base setup]] instructions.
 
 TODO: "Arduino-based home lighting with Sensorino" at instructables.com.
 
-TODO: Hackaday.io project page?
+[Hackaday.io project page](http://hackaday.io/project/4210-sensorino) - instructions to be added.
 
 Server setup:
 
