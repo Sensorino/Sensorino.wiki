@@ -56,4 +56,4 @@ _TO DO_
 
 ## Next steps
 
-You can follow directly to the [[Node services setup]] or set up your new node's Arduino bootloader for wireless sketch uploads by following the instructions in the [[Flashing Sensorino optiboot]] page.  Later, when making your Base node you can come back to this page to repeat the first few steps because a Base node is identical to a (non-battery-powered) remote node except for the lack of any sensors and actuators.  It is just the Arduino-compatible board with an nRF24L01+ module.
+You can follow directly to the [[Node services setup]] or set up your new node's Arduino bootloader for wireless sketch uploads by following the instructions in the [[Installing Sensorino optiboot]] page.  Later, when making your Base node you can come back to this page to repeat the first few steps because a Base node is identical to a (non-battery-powered) remote node except for the lack of any sensors and actuators.  It is just the Arduino-compatible board with an nRF24L01+ module.
