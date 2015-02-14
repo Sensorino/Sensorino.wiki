@@ -8,6 +8,11 @@ web GUI to monitor and control your home.  No need for cloud, writing new user i
 
 ![Sensorino hardware diagram](https://rawgit.com/Sensorino/Sensorino/master/doc/diagram-hardware.0.svg)
 
+Other features:
+* Times from user input in the UI to action on the remote node on the order of 20ms, assuming fast network connection.
+* Wireless sketch flashing support.
+* Maker oriented.
+
 The easiest and smallest examples of a Sensorino network include temperature/humidity/moisture monitoring setups, and connecting home lighting and wall switches to the Internet while keeping their old functionality independent of radio comms.
 
 This wiki is mainly dedicated to working with the Arduino-based nodes.  The server is where other Radio Access Technologies get integrated into a seamless single sensor network experience.  Our curent server implementation is called Sensorino-Smarthome and it is being [documented in its respective github wiki](https://github.com/Sensorino/sensorino-smarthome/wiki) which is tightly interlinked with this wiki.
