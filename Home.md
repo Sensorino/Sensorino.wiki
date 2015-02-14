@@ -28,6 +28,7 @@ Documentation work-in-progress.
 
 * TODO: "Arduino-based home lighting with Sensorino" at instructables.com.
 * [Hackaday.io project page](http://hackaday.io/project/4210-sensorino) - instructions to be added.
+* [[Useful commands]].
 
 Server setup:
 
