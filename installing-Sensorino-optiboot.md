@@ -19,12 +19,16 @@ The board to be flashed (A) doesn't need a connection to the computer.  The prog
 | 12 (MISO, PB4) | 12 (MISO, PB4) |
 | 13 (SCK, PB5) | 13 (SCK, PB5) |
 
+[<img src="http://i.stack.imgur.com/oOtkU.png" alt="Arduino Pro Mini pinout diagram" width="48%" />](http://i.stack.imgur.com/oOtkU.png) [<img src="http://i.imgur.com/6GbPGDO.jpg" alt="Two Pro Mini clones wired for ISP flashing" width="48%" />](http://i.imgur.com/6GbPGDO.jpg)
+
 ### On the software side
 
 To convert board B into an ISP programmer we'll program it with the ArduinoISP sketch found in Arduino examples.  Assuming board B is connected to the computer, start the Arduino IDE (must be version about 1.5.0 or later.. there was a bug in earlier versions' ArduinoISP), in the menu go to File > Examples > ArduinoISP and there it is.  Now just compile and upload it.
 
+![Arduino IDE menu screenshot](http://i.imgur.com/mxsugZp.png)
+
 Now we'll need to download and build the bootloader itself.  We'll use the Linux command line for that.  If you have Arduino installed, you should also have avr-gcc and avrdude which we use here.  You'll need git installed.  Refer to the [booatloader's README](https://github.com/balrog-kun/optiboot/blob/master/README.md) for specifics of the commands we use here.
-```sh
+```shell
 $ git clone https://github.com/balrog-kun/optiboot.git
 $ cd optiboot/bootloaders/optiboot
 $ make atmega328 LED_START_FLASHES=0 RADIO_UART=1 FORCE_WATCHDOG=1 SUPPORT_EEPROM=1
