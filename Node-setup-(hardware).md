@@ -32,7 +32,15 @@ You can use [this list on wikipedia](http://en.wikipedia.org/wiki/Comparison_of_
 
 ### Connect the radio module
 
-WIP
+First decide on how to power the [[radio module|nRF24L01]] if your Sensorino is running at 5V.  You can use three diodes in series, a resistor-based voltage-divider or a slightly more complex switching voltage-stabilising chip setup, to lower the voltage from about 5V to about 3V.
+
+TODO: pinout pics for nRF24L01+ and for a Pro Mini.
+
+The modules have 8-pins, 2 of which are power (GND and VCC), 4 are standard SPI signal pins (SCK, MISO, MOSI and Slave-Select/SS/Chip-Select/CSN) and 2 more are non-standard signal pins (CE and IRQ).  The GND and the set of SPI pins need to connect to the corresponding signals on the Arduino board.  The VCC should be connected to a 3.3V source.  The CE pin may be connected to any general-purpose digital pin of the Arduino board although by default the Sensorino libraries assume it's connected to A1 (aka. PC1 or digital pin 15).  This can be easily changed.  The IRQ pin similarly can be connected to any general-purpose digital pin and by default A0 is assumed (aka. PC0 or digital pin 14).  The Sensorino libraries can be configured to work without the IRQ pin connected but that'll prevent the ATmega328 from saving power.
+
+Note that the nRF24L01's CSN pin can also be wired to any other Arduino digital pin, but then no input signal should be wired to the Arduino's SS pin.  It can only be used as an output.
+
+It is easiest to make the connections on a breadboard but other, more compact ways exist to wire the two boards together. (TODO: pictures)
 
 ## Sensors and actuators choice
 
