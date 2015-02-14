@@ -1,8 +1,9 @@
 Sensorino is an opensource toolkit for building small-scale wireless sensor networks, home automation setups, IoT solutions, etc.  It stands out for a few things:
 
-* On budget.  If you want to use DIY Arduino-based nodes you can go below $5 per node -- this includes a tiny Arduino clone, a radio module for it and the power supply (battery or an AC to 5V DC adatper).  This is our default supported platform but you can also build your setup with Linux-capable devkits, routers or off-the-shelf "smart" appliances.
-* Easy software setup.  Once you're done with the wiring, run a command or two and you have a good-looking web GUI to monitor and control your home.  No need for cloud, writing new user interfaces, plugins, etc.
-* Lightweight and small -- run the server on a tiny, power-efficient router.  A remote node can also be quite small.
+* On budget.  If you want to use DIY Arduino-based nodes you can go below $5 per node -- this includes a tiny Arduino clone, a radio module for it and the power supply (battery or an AC to 5V DC adatper).  This is our [[default supported platform|Node setup (hardware)]] but you can also build your setup with Linux-capable devkits, routers or off-the-shelf "smart" appliances.
+* Easy software setup.  Once you're done with the wiring, run a command or two and you have a good-looking 
+web GUI to monitor and control your home.  No need for cloud, writing new user interfaces, plugins, etc.
+* Lightweight and small -- [run the server](https://github.com/Sensorino/sensorino-smarthome/wiki) on a tiny, power-efficient router.  A remote node can also be quite small.
 * Local and global rule engines -- simple automation can be configured remotely but executed directly on an Arduino-based node if it only concerns sensors and actuators connected to this specific node, making important tasks independent of the sometimes unreliable radio communication.
 
 ![Sensorino hardware diagram](https://rawgit.com/Sensorino/Sensorino/master/doc/diagram-hardware.0.svg)
