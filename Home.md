@@ -25,8 +25,8 @@ Sensorino setup guide:
 
 1. [[Node setup (hardware)]] instructions.
 1. _Optional_: [[Installing Sensorino optiboot]] instructions for enabling remote sketch uploads.
-1. TODO: [[Node services setup]] in the Arduino IDE.
-1. TODO: [[Base setup]] instructions.
+1. [[Node services setup]] in the Arduino IDE.
+1. [[Base setup]] instructions.  Then follow with the Server setup below.
 
 * Sensorino [[home lighting with relays and switches|Lighting with relays]] tips.
 * TODO: "Arduino-based home lighting with Sensorino" at instructables.com.
