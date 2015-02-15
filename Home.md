@@ -21,11 +21,14 @@ This wiki is mainly dedicated to working with the Arduino-based nodes.  The serv
 
 Documentation work-in-progress.
 
+Sensorino setup guide:
+
 1. [[Node setup (hardware)]] instructions.
 1. _Optional_: [[Installing Sensorino optiboot]] instructions for enabling remote sketch uploads.
 1. TODO: [[Node services setup]] in the Arduino IDE.
 1. TODO: [[Base setup]] instructions.
 
+* Sensorino [[home lighting with relays and switches|Lighting with relays]] tips.
 * TODO: "Arduino-based home lighting with Sensorino" at instructables.com.
 * [Hackaday.io project page](http://hackaday.io/project/4210-sensorino) - instructions to be added.
 * [[Useful commands]].
