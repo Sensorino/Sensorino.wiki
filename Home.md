@@ -21,7 +21,7 @@ This wiki is mainly dedicated to working with the Arduino-based nodes.  The serv
 
 Documentation work-in-progress.
 
-Sensorino setup guide:
+Sensorino setup steps:
 
 1. [[Node setup (hardware)]] instructions.
 1. _Optional_: [[Installing Sensorino optiboot]] instructions for enabling remote sketch uploads.
