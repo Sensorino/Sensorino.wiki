@@ -67,4 +67,4 @@ Some halogen light bulbs currently used at homes (and earlier the incadescent bu
 
 Mechanical relays won't work for dimming and many solid-state relays have built-in AC "zero-cross" detection which will prevent varying the pulse width.  For example the OMRON G3MB series mentioned earlier comes in two flavours.  The models ending in "P" do include the zero-crossing detection while the "PL" models (such as G3MB 202PL) do not and allow switching on and off at any time within the cycle.
 
-Dimming may require the Arduino to perform the zero-crossing detection in order for the pulse timing to be synchronised with the mains cycles.  Atmel has an AVR application note (TODO: link to PDF) that explains a simple way to implement zero-crossing detection with just one resistor.
+Dimming may require the Arduino to perform the zero-crossing detection in order for the pulse timing to be synchronised with the mains cycles.  Atmel has an [AVR application note (PDF)](http://www.atmel.com/Images/doc2508.pdf) that explains a simple way to implement zero-crossing detection with just two resistors.
