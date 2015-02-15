@@ -1,4 +1,4 @@
-A [special version of the optiboot Arduino bootloader](https://github.com/balrog-kun/optiboot) has been made for this project.  It allows, under some conditions, to upload a new Arduino sketch to a Sensorino remote node wirelessly.  This is important because these nodes may be mounted inside junction boxes and other inaccessible places.  They are truly _embedded_.
+A [special version of the optiboot Arduino bootloader](https://github.com/balrog-kun/optiboot) has been made for this project.  It allows, under some conditions, to upload a new Arduino sketch to a Sensorino remote node wirelessly.  This is important because these nodes may be mounted inside junction boxes and other inaccessible places.  They are actually _embedded_.
 
 This supports only for Arduino-based nodes with the nRF24L01+ radio module as documented in [[Node setup (hardware)]].  Adding suport for other platforms would be a major project.
 
@@ -46,15 +46,15 @@ The last step is to assign a radio address to the board.  The address is 3-bytes
 $ avrdude -p atmega328p -P /dev/ttyUSB0 -c arduino -b 19200 -U eeprom:w:0x73,0x6c,0x31:m
 ```
 
-That's it.  You can remove all the jumper cables now.  You can still flash sketches to board A as normal (USB or serial) but you can also use the radio option.  Note two things:
-* The BAUD rate in optiboot is by 115200 bps by default.  If your board (Arduino Duemilanove, etc.) was at 57600 you'll need to change this setting your Arduino IDE.
-* We enabled the watchdog in the bootloader -- your new sketches need to do watchdog resets in their main loops or the watchdog timer will conclude the sketch has locked up and will restart it.  See AVR documentation and tutorials [such as this one](https://tushev.org/articles/arduino/item/46-arduino-and-watchdog-timer) for more information on using the Watchdog.  You can also drop FORCE_WATCHDOG=1 in the command we used earlier to avoid this.
+That's it.  You can remove all the jumper cables now.  You can still flash sketches to board A as before (with USB or serial) but you can also use the radio option now.  Note two things:
+* The BAUD rate in optiboot is 115200 bps by default.  If your board (Arduino Duemilanove, etc.) was at 57600 you'll need to change this setting in the Arduino IDE.
+* We enabled the watchdog in the bootloader -- your new sketches need to do watchdog resets in their main loops or the watchdog timer will conclude the sketch has locked up and will helpfully restart it.  See AVR documentation and tutorials [such as this one](https://tushev.org/articles/arduino/item/46-arduino-and-watchdog-timer) for more information on using the Watchdog.  You can also drop FORCE_WATCHDOG=1 in the command we used earlier to avoid this.
 
 ### Actually flashing sketches remotely
 
 Instructions coming soon, for now see the [booatloader's README](https://github.com/balrog-kun/optiboot/blob/master/README.md) for instructions.
 
-To accept flashing, a board needs to be in bootloader mode.  It goes into this mode automatically every time you reset an Arduino board, stays there for 1 second (configurable) and then leaves the mode and lets the sketch run.  This means you need to start flashing a sketch within 1 second from reset.  The question is: for the wireless flashing to be useful how do you reset a board remotely?
+To accept flashing, a board needs to be in bootloader mode.  It goes into this mode automatically every time you reset an Arduino board, stays there for 1 second (configurable) and then leaves this mode and lets the sketch run.  This means you need to start flashing a sketch within 1 second from reset.  The question is: for the wireless flashing to be useful how do you reset a board remotely?
 
 The idea is that the Sensorino sketch will be able to accept a special command at a any time and will reset the board.  At this time the Sensorino libraries do not provide any way to do that though.  It is easy to add.
 
