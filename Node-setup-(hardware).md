@@ -48,7 +48,7 @@ There are endless possible combinations and all depends on your specific use for
 
 ### Relays and wall light-switches
 
-See the [[Relays and Switches]] page.
+See the [[Lighting with relays]] page.
 
 ### Plant soil monitoring
 
