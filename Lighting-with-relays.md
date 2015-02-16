@@ -49,7 +49,8 @@ For relays with two terminals, just wire one to the current source cable and the
 
 Since those are pretty thick cables that you may have to pull them with some force through the conduits, they may put much stress on our Sensorino node's delicate electronics.  When building the Sensorino node think of a way of mechanically clamping the insulated cables before they go to the relay's terminals.  This may be a pair of holes of about the same diameter as the cable in the board to which your electronics are attached, or if the node has a case the holes may be in the case.
 
-TODO: pictures.
+[<img alt="Inkscape screenshot of a base board for laser-cutting" src="http://wiki.makespacemadrid.org/images/5/59/Lights.png" width="63%" />](http://wiki.makespacemadrid.org/images/5/59/Lights.png)
+[<img alt="Laser-cut acrylic base board for mounting electrical components" src="http://wiki.makespacemadrid.org/images/9/96/Sensorino-acrilico.jpg" width="36%" />](http://wiki.makespacemadrid.org/images/9/96/Sensorino-acrilico.jpg)
 
 ### Connecting the switches
 
