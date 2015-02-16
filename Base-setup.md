@@ -8,9 +8,14 @@ The Base may be powered directly from a USB port of the server to which it conne
 
 You may also not need any enclosure for the Base node, it might just fit inside the enclosure of your server so just a blob of hot-glue should be enough.  A Pro Mini-clone-based Base node even fits inside the tiny TP-Link TL-WR703n router's enclosure for example (barely).
 
-TODO: pic
+[<img alt="Radio module with pins broken out to Pro Mini layout and 5V to 3.3V diodes" src="http://i.imgur.com/tfIgl32.jpg" width="47%" />](http://i.imgur.com/tfIgl32.jpg)
+[<img alt="Arduino Pro Mini clone with pin headers" src="http://i.imgur.com/9EflQN5.jpg" width="52%" />](http://i.imgur.com/9EflQN5.jpg)
+[<img alt="Complete base" src="http://i.imgur.com/AdxQt1y.jpg" width="47%" />](http://i.imgur.com/AdxQt1y.jpg)
+[<img alt="Complete base" src="http://i.imgur.com/GjFWNr1.jpg" width="52%" />](http://i.imgur.com/GjFWNr1.jpg)
 
-Note however that the cheapest version of the nRF24L01+ module (PCB antenna0 works with quite weak signals in 2.4GHz frequency band, same as 2.4G Wi-Fi routers.  In my experience they can't be too close or the nRF24L01+ transmission success rate drops to near zero with the interferences.  Experiment with it before finalizing your setup.
+_A quite messy but quick and compact build seen here_
+
+Note however that the cheapest version of the nRF24L01+ module (PCB antenna) works with quite weak signals in the 2.4GHz frequency band, same as 2.4G Wi-Fi routers.  In my experience they can't be too close or the nRF24L01+ transmission success rate drops to near zero with the interferences.  Experiment with it before finalizing your setup.
 
 # Program it
 
