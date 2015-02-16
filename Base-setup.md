@@ -2,7 +2,7 @@ The Base node is what Sensorino server uses to send and receive message from rem
 
 ## Build it
 
-A Base node is just an Arduino-compatible board with an [nRF24L01]+ radio so it is very similar to remote nodes without any sensors or actuators, or power supply.  Refer to the [[Node setup (hardware)]] instructions for wiring the radio module.
+A Base node is just an Arduino-compatible board with an [[nRF24L01]]+ radio so it is very similar to remote nodes without any sensors or actuators, or power supply.  Refer to the [[Node setup (hardware)]] instructions for wiring the radio module.
 
 The Base may be powered directly from a USB port of the server to which it connects, if you're using a USB cable (for USB-capable Arduinos) or a USB-to-serial adapter.  If both the Arduino board and the server have a serial port you can take a shortcut and skip USB.  There's no point using a powered hub, the Base shouldn't need more than 50mA at any time.
 
@@ -20,4 +20,4 @@ See the [[Node services setup]] page for library installation instructions.  The
 
 ![Base sketch0.ino in Arduino IDE screenshot](http://i.imgur.com/qaoPNAz.png)
 
-Contrary to the remote node firmware, the Base uses polling instead of interrupts because the server, to which it is connected, is likely a much more power-hungry machine and powering the Base is not a concern.
+Unlike the remote node firmware, the Base uses polling instead of interrupts because the server, to which it is connected, is likely a much more power-hungry machine and powering the Base is not a concern.
