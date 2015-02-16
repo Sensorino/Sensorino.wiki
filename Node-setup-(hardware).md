@@ -16,6 +16,9 @@ Electrically the central part of the node is an Arduino-compatible board, specif
 
 Finally unless you use a custom PCB that has connectors for all of the node's elements, you'll want to mount the Arduino-compatible board as well as all the other peripherals below on a piece of something stiff for easier handling.  This can be a piece of wood with holes for screws or zip-ties drilled in it, a laser-cut piece of plywood or acrylic, or a PCB breadboard which is a nice choice because you can also use it for your connections.
 
+![Inkscape screenshot of a base board for laser-cutting](http://wiki.makespacemadrid.org/images/5/59/Lights.png)
+![Laser-cut acrylic base board for mounting electrical components](http://wiki.makespacemadrid.org/images/9/96/Sensorino-acrilico.jpg)
+
 ### Connect power supply / battery
 
 **Power-line nodes.**  It is easiest to use a USB charger as a 5V DC power supply.  They can cost on the order of $1 on aliexpress.com, [such as this one](http://www.aliexpress.com/item/High-Quality-5V-1A-EU-AC-USB-Wall-phone-charger-for-apple-iphone-5-5s-iphone/1829199667.html) and contain a compact PCB that can be mounted to whatever your Arduino and radio module are mounted.
@@ -34,7 +37,7 @@ You can use [this list on wikipedia](http://en.wikipedia.org/wiki/Comparison_of_
 
 First decide on how to power the [[radio module|nRF24L01]] if your Sensorino is running at 5V.  You can use three diodes in series, a resistor-based voltage-divider or a slightly more complex switching voltage-stabilising chip setup, to lower the voltage from about 5V to about 3V.
 
-TODO: pinout pics for nRF24L01+ and for a Pro Mini.
+[<img src="http://i.stack.imgur.com/oOtkU.png" alt="Arduino Pro Mini pinout diagram" width="48%" />](http://i.stack.imgur.com/oOtkU.png) [<img src="http://www.nodo-domotica.nl/images/b/b5/NRF24L01_pinout.png" alt="nRF24L01+ pinout diagram" width="48%" />](http://i.imgur.com/6GbPGDO.jpghttp://www.nodo-domotica.nl/images/b/b5/NRF24L01_pinout.png)
 
 The modules have 8-pins, 2 of which are power (GND and VCC), 4 are standard SPI signal pins (SCK, MISO, MOSI and Slave-Select/SS/Chip-Select/CSN) and 2 more are non-standard signal pins (CE and IRQ).  The GND and the set of SPI pins need to connect to the corresponding signals on the Arduino board.  The VCC should be connected to a 3.3V source.  The CE pin may be connected to any general-purpose digital pin of the Arduino board although by default the Sensorino libraries assume it's connected to A1 (aka. PC1 or digital pin 15).  This can be easily changed.  The IRQ pin similarly can be connected to any general-purpose digital pin and by default A0 is assumed (aka. PC0 or digital pin 14).  The Sensorino libraries can be configured to work without the IRQ pin connected but that'll prevent the ATmega328 from saving power.
 
