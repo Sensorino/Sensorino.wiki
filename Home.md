@@ -29,7 +29,7 @@ Sensorino setup steps:
 1. [[Base setup]] instructions.  Then follow with the Server setup below.
 
 * Sensorino [[home lighting with relays and switches|Lighting with relays]] tips.
-* TODO: "Arduino-based home lighting with Sensorino" at instructables.com.
+* [Sensorino wireless home lighting with Arduino](http://www.instructables.com/id/Sensorino-wireless-home-lighting-with-Arduino/) at instructables.com.
 * [Hackaday.io project page](http://hackaday.io/project/4210-sensorino) - instructions to be added.
 * [[Useful commands]].
 
