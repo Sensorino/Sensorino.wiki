@@ -54,7 +54,7 @@ This creates an object of the [RelayService class](https://github.com/Sensorino/
 
 You can use macros to make this clearer, like in the _sketch2.ino_ example.
 
-There are currently four Arduino-based service types implemented in the library itself.
+There are currently six Arduino-based service types implemented in the library itself.
 
 |Class name|Description|
 |---|---|
@@ -62,6 +62,8 @@ There are currently four Arduino-based service types implemented in the library 
 |[RuleService](https://github.com/Sensorino/Sensorino/blob/master/Sensorino/RuleService.h)|**Special service** that implements the local rule engine.  It accepts requests to create, remove or query automation rules.  One such service is created by default by the Sensorino constructor (unless asked not to) so there's no need to create it.|
 |[RelayService](https://github.com/Sensorino/Sensorino/blob/master/Sensorino/RelayService.h)|Simple actuator service that uses one Arduino digitial pin to drive a relay, enables switching appliances on and off.  Create as many as you need.  See [[Lighting with relays]] for example.|
 |[SwitchService](https://github.com/Sensorino/Sensorino/blob/master/Sensorino/SwitchService.h)|Simple sensor service that uses one Arduino digitial pin to sense the state of a light switch (or any other switch).  Create as many as you need.  See [[Lighting with relays]] for example.|
+|[ADCService](https://github.com/Sensorino/Sensorino/blob/master/Sensorino/ADCService.h)|Voltage sensor service that uses the on-chip Analog-to-Digital Converter (ADC) to periodically measure voltage on one of the Arduino analog pins (A0 to A7).  Configurable.  Create as many as you need.|
+|[OnchipThermometerService](https://github.com/Sensorino/Sensorino/blob/master/Sensorino/OnchipThermometerService.h)<br/>(_ADCService_ subclass)|Temperature sensor service that uses the chip's built-in thermistor to sense the die temperature.  The die temperature usually correlates with ambient temperature.  Needs minimal calibration to be useful.  There's no point creating more than one service of this type.|
 
 Service classes normally accept the Service ID as their first parameter.  For the remaining parameters see the class declaration.
 
